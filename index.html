@@ -15,7 +15,7 @@ window.addEventListener("load",()=>navigator.serviceWorker.register("/zad-muslim
 :root{--bg:#F5F0E4;--surface:#FFFCF5;--ink:#173C2D;--accent:#B08A43;--soft:#E6EDDF}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:0;transition:.2s}
-header{padding:22px 18px 17px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid #B08A4333}
+header{position:sticky;top:0;z-index:15;padding:14px 18px 13px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid #B08A4333;box-shadow:0 3px 12px #173C2D0D}
 header h1{font-size:25px;margin:0;color:var(--ink)}
 header p{font-size:12px;color:#8B754C;margin:7px 0 0}
 button{border:0;border-radius:13px;padding:12px 16px;background:var(--ink);color:#FFFCF5;font-weight:bold;font-family:inherit;cursor:pointer;transition:.2s}
@@ -102,6 +102,23 @@ border:1px solid var(--soft);
 border-radius:12px;
 }
 
+
+header{position:sticky;top:0}
+.quran-index-list{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.sura-button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;background:var(--surface);color:var(--ink);border:1px solid #B08A4340;padding:14px;border-radius:12px}
+.sura-button span{font-size:12px;color:#887F6E;font-weight:normal;margin-right:10px}
+.quran-continue{width:100%;margin-bottom:13px;background:linear-gradient(135deg,#173C2D,#28543F);color:#D9BD7B}
+.quran-reader-top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;font-weight:bold;color:var(--accent)}
+.quran-paper{padding:20px 16px;background:#FFFCF5;border:2px solid #B08A4377;min-height:55vh}
+.quran-paper h3{text-align:center;color:var(--ink);font-size:18px;margin:4px 0 20px;padding-bottom:13px;border-bottom:1px solid #B08A4355}
+.quran-reading{font-family:Tahoma,serif;font-size:22px;line-height:2.15;text-align:justify;color:#173C2D;direction:rtl}
+.quran-ayah{display:inline}
+.quran-number{font-size:15px;color:#A17B36;white-space:nowrap}
+.quran-sura-heading{display:block;text-align:center;margin:16px 0 10px;padding:8px;border:1px solid #B08A4377;border-radius:9px;color:#A17B36;font-weight:bold;font-size:19px}
+.quran-page-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 24px}
+.quran-page-controls button:disabled{opacity:.35;cursor:not-allowed}
+.hidden{display:none!important}
+
 </style>
 </head>
 <body>
@@ -110,7 +127,7 @@ border-radius:12px;
 <h1>زاد المسلم.</h1>
 <p>رفيقك في الذكر والطمأنينة</p>
 </div>
-<button class="iconbtn" onclick="openMenu()" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button type="button" class="iconbtn" onclick="openMenu()" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <main>
@@ -125,22 +142,22 @@ border-radius:12px;
 <h2 class="section-title">القرآن الكريم</h2>
 <div class="grid">
 <div class="category" onclick="openPage('quran')">
-<span class="symbol">${svgIcon("book")}</span>
+<span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5ZM4 4.5v17"/></svg></span>
 <b>المصحف الشريف</b>
 <small>114 سورة • 30 جزءاً</small>
 </div>
 </div>
 <h2 class="section-title">أدواتك اليومية</h2>
 <div class="grid">
-<div class="category" onclick="openPage('tasbih')"><span class="symbol">${svgIcon("counter")}</span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
-<div class="category" onclick="openPage('favorites')"><span class="symbol">${svgIcon("heart")}</span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
-<div class="category" onclick="openPage('all')"><span class="symbol">${svgIcon("library")}</span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
-<div class="category" onclick="showSettings()"><span class="symbol">${svgIcon("settings")}</span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
+<div class="category" onclick="openPage('tasbih')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
+<div class="category" onclick="openPage('favorites')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg></span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
+<div class="category" onclick="openPage('all')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 2v3m8-3v3M8 9h8m-8 4h8m-8 4h5"/></svg></span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
+<div class="category" onclick="showSettings()"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1Z"/></svg></span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
 </div>
 </section>
 
 <section id="reader" class="hidden">
-<button class="light back" onclick="goBack()">← رجوع</button>
+<button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title" id="heading"></h2>
 <input id="search" placeholder="ابحث عن ذكر أو دعاء..." oninput="render()">
 <div id="items"></div>
@@ -148,24 +165,37 @@ border-radius:12px;
 
 
 <section id="quranPage" class="hidden">
-<button class="light back" onclick="goBack()">← رجوع</button>
+<div id="quranIndexScreen">
+<button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title">المصحف الشريف</h2>
 <div class="card">
+<button type="button" class="quran-continue" onclick="continueQuran()">متابعة القراءة</button>
 <div class="grid">
-<button onclick="filterSuras()">فهرس السور</button>
-<button onclick="showJuzs()">فهرس الأجزاء</button>
+<button type="button" onclick="filterSuras()">فهرس السور</button>
+<button type="button" onclick="showJuzs()">فهرس الأجزاء</button>
 </div>
 <input id="quranSearch" placeholder="ابحث عن سورة..." oninput="filterSuras()">
-<div id="quranSuraList" class="grid"></div>
+<div id="quranSuraList" class="quran-index-list"></div>
 </div>
-<div class="card">
-<h3 id="quranTitle">اختر سورة للقراءة</h3>
+</div>
+<div id="quranReaderScreen" class="hidden">
+<div class="quran-reader-top">
+<button type="button" class="light" onclick="backToQuranIndex()">← الفهرس</button>
+<span id="quranPageNumber">صفحة 1</span>
+</div>
+<div class="quran-paper card">
+<h3 id="quranTitle">المصحف الشريف</h3>
 <div id="quranReading" class="quran-reading"></div>
+</div>
+<div class="quran-page-controls">
+<button type="button" id="quranPrev" class="light" onclick="changeQuranPage(-1)">السابق</button>
+<button type="button" id="quranNext" onclick="changeQuranPage(1)">التالي</button>
+</div>
 </div>
 </section>
 
 <section id="tasbih" class="hidden center">
-<button class="light back" onclick="goBack()">← رجوع</button>
+<button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title">السبحة الإلكترونية</h2>
 <div class="card">
 <select id="word" onchange="resetTasbih()">
@@ -179,14 +209,14 @@ border-radius:12px;
 <option>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
 </select>
 <div class="big-number" id="number">0</div>
-<button class="circle" onclick="addTasbih()">تسبيح</button>
+<button type="button" class="circle" onclick="addTasbih()">تسبيح</button>
 <p id="total">عدد التسبيحات: 0</p>
-<button class="light" onclick="resetTasbih()">تصفير العداد</button>
+<button type="button" class="light" onclick="resetTasbih()">تصفير العداد</button>
 </div>
 </section>
 
 <section id="settings" class="hidden">
-<button class="light back" onclick="goBack()">← رجوع</button>
+<button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title">إعدادات التطبيق</h2>
 <div class="card">
 <h3>لون التطبيق</h3>
@@ -201,7 +231,7 @@ border-radius:12px;
 </section>
 
 <section id="favorites" class="hidden">
-<button class="light back" onclick="goBack()">← رجوع</button>
+<button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title">الأذكار المفضلة</h2>
 <div id="favoriteItems"></div>
 </section>
@@ -210,15 +240,15 @@ border-radius:12px;
 <div id="drawerOverlay" class="drawer-overlay" onclick="closeMenu()"></div>
 <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
 <div class="drawer-head"><strong>زاد المسلم</strong><small>رفيقك في الذكر والطمأنينة</small><small>NADI ♛</small></div>
-<button class="drawer-link" onclick="openPage('home')"><span class="symbol">${svgIcon("home")}</span>الرئيسية</button>
-<button class="drawer-link" onclick="openPage('all')"><span class="symbol">${svgIcon("library")}</span>مكتبة الأذكار</button>
-<button class="drawer-link" onclick="openPage('morning')"><span class="symbol">${svgIcon("sunrise")}</span>أذكار الصباح</button>
-<button class="drawer-link" onclick="openPage('evening')"><span class="symbol">${svgIcon("moon")}</span>أذكار المساء</button>
-<button class="drawer-link" onclick="openPage('quran')"><span class="symbol">${svgIcon("book")}</span>المصحف الشريف</button>
-<button class="drawer-link" onclick="openPage('tasbih')"><span class="symbol">${svgIcon("counter")}</span>السبحة الإلكترونية</button>
-<button class="drawer-link" onclick="openPage('favorites')"><span class="symbol">${svgIcon("heart")}</span>الأذكار المفضلة</button>
+<button type="button" class="drawer-link" onclick="openPage('home')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span>الرئيسية</button>
+<button type="button" class="drawer-link" onclick="openPage('all')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 2v3m8-3v3M8 9h8m-8 4h8m-8 4h5"/></svg></span>مكتبة الأذكار</button>
+<button type="button" class="drawer-link" onclick="openPage('morning')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14a7 7 0 0 1 14 0M12 2v3M5 7l2 2m12-2-2 2"/></svg></span>أذكار الصباح</button>
+<button type="button" class="drawer-link" onclick="openPage('evening')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 0 1 10 4 8 8 0 1 0 20 14Z"/></svg></span>أذكار المساء</button>
+<button type="button" class="drawer-link" onclick="openPage('quran')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5ZM4 4.5v17"/></svg></span>المصحف الشريف</button>
+<button type="button" class="drawer-link" onclick="openPage('tasbih')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>السبحة الإلكترونية</button>
+<button type="button" class="drawer-link" onclick="openPage('favorites')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg></span>الأذكار المفضلة</button>
 <div class="drawer-divider"></div>
-<button class="drawer-link" onclick="showSettings()"><span class="symbol">${svgIcon("settings")}</span>الإعدادات</button>
+<button type="button" class="drawer-link" onclick="showSettings()"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1Z"/></svg></span>الإعدادات</button>
 </aside>
 <footer>زاد المسلم • تصميم وتطوير NADI ♛</footer>
 
@@ -427,7 +457,7 @@ renderPage(event.state&&event.state.page?event.state.page:"home");
 function showSettings(){
 openPage("settings");
 document.getElementById("palette").innerHTML=palette.map((p,i)=>
-`<button class="swatch" style="background:${p.accent}" title="لون ${i+1}" onclick="applyTheme(${i})"></button>`
+`<button type="button" class="swatch" style="background:${p.accent}" title="لون ${i+1}" onclick="applyTheme(${i})"></button>`
 ).join("");
 }
 function cardHTML(a,i){
@@ -436,8 +466,8 @@ return `<article class="card">
 <div class="source">${a.s} • التكرار الوارد: ${a.n}</div>
 <div class="arabic">${a.t}</div>
 <div class="card-actions">
-<button onclick="repeat(${i})">${done>=a.n?"اكتمل ✓":"تم الذكر "+done+"/"+a.n}</button>
-<button class="light" onclick="favorite(${i})">${fav.includes(i)?"♥ محفوظ":"♡ المفضلة"}</button>
+<button type="button" onclick="repeat(${i})">${done>=a.n?"اكتمل ✓":"تم الذكر "+done+"/"+a.n}</button>
+<button type="button" class="light" onclick="favorite(${i})">${fav.includes(i)?"♥ محفوظ":"♡ المفضلة"}</button>
 </div></article>`;
 }
 function render(){
@@ -446,6 +476,7 @@ let list=data.map((a,i)=>({a,i})).filter(x=>
 (page==="all"||x.a.c===page)&&
 (x.a.t.includes(q)||x.a.s.includes(q))
 );
+list.sort((x,y)=>Number(x.a.n===100)-Number(y.a.n===100));
 document.getElementById("items").innerHTML=list.length?list.map(x=>cardHTML(x.a,x.i)).join(""):'<div class="empty">لا توجد نتائج مطابقة.</div>';
 }
 function repeat(i){
@@ -477,110 +508,133 @@ document.getElementById("total").textContent="عدد التسبيحات: 0";
 document.getElementById("number").textContent=tasbih;
 document.getElementById("total").textContent="عدد التسبيحات: "+tasbih;
 
+
 let quranData = null;
+let currentQuranPage = 1;
 
 async function loadQuran(){
-trackQuranReading();
-const list = document.getElementById("quranSuraList");
-if(!quranData){
-list.innerHTML = '<p>جاري تحميل المصحف...</p>';
-try{
-quranData = await new Promise((resolve,reject)=>{
-const xhr = new XMLHttpRequest();
-xhr.open("GET","quran/quran.json",true);
-xhr.onload = ()=>{
-try{
-if(xhr.status===0 || (xhr.status>=200 && xhr.status<300))
-resolve(JSON.parse(xhr.responseText));
-else reject(new Error("تعذر تحميل البيانات"));
-}catch(e){reject(e);}
-};
-xhr.onerror = ()=>reject(new Error("تعذر قراءة ملف المصحف"));
-xhr.send();
-});
-}catch(error){
-list.innerHTML = '<p>تعذر تحميل المصحف. تحقق من وجود ملف البيانات.</p>';
-return;
-}
-}
-filterSuras();
-const saved = JSON.parse(localStorage.getItem("z_quran_last") || "null");
-if(saved && !document.getElementById("quranTitle").dataset.opened){
-openSura(saved.sura, saved.ayah);
-}
+ const list=document.getElementById("quranSuraList");
+ if(!quranData){
+  list.innerHTML='<p>جاري تحميل المصحف...</p>';
+  try{
+   const response=await fetch("quran/quran.json");
+   if(!response.ok) throw new Error("تعذر تحميل البيانات");
+   quranData=await response.json();
+   if(!Array.isArray(quranData.pages)||quranData.pages.length!==604)
+    throw new Error("بيانات صفحات المصحف غير مكتملة");
+  }catch(error){
+   list.innerHTML='<p>تعذر تحميل المصحف أو بيانات صفحاته.</p>';
+   console.error(error);
+   return;
+  }
+ }
+ filterSuras();
+ document.getElementById("quranIndexScreen").classList.remove("hidden");
+ document.getElementById("quranReaderScreen").classList.add("hidden");
 }
 
 function filterSuras(){
-if(!quranData) return;
-const q = document.getElementById("quranSearch").value.trim();
-const list = quranData.suras.filter(s => s.name.includes(q) || String(s.number) === q);
-document.getElementById("quranSuraList").innerHTML = list.map(s =>
-`<button class="sura-button" onclick="openSura(${s.number},1)">
-${s.number}. ${s.name}
-<span style="float:left;font-size:12px;color:#888">${s.ayahCount} آية</span>
-</button>`
-).join("") || '<p class="empty">لا توجد سورة بهذا الاسم.</p>';
+ if(!quranData)return;
+ const q=document.getElementById("quranSearch").value.trim();
+ const list=quranData.suras.filter(s=>s.name.includes(q)||String(s.number)===q);
+ document.getElementById("quranSuraList").innerHTML=list.map(s=>
+ `<button type="button" class="sura-button" onclick="openSura(${s.number},1)">
+ ${s.number}. ${s.name}
+ <span>${s.ayahCount} آية</span></button>`
+ ).join("")||'<p class="empty">لا توجد سورة بهذا الاسم.</p>';
 }
-
-function openSura(number, startAyah=1){
-if(!quranData) return;
-const sura = quranData.suras.find(s => s.number === number);
-if(!sura) return;
-document.getElementById("quranTitle").textContent =
-sura.name + " • " + sura.ayahCount + " آية";
-document.getElementById("quranTitle").dataset.opened = "1";
-const verses = quranData.ayahs.filter(a => a.sura === number);
-document.getElementById("quranReading").innerHTML = verses.map(a =>
-`<div class="quran-ayah" id="qayah-${a.sura}-${a.ayah}">
-${a.text} <span class="quran-number">${a.ayah}</span>
-</div>`
-).join("");
-localStorage.setItem("z_quran_last", JSON.stringify({
-sura:number, ayah:startAyah
-}));
-if(startAyah > 1){
-setTimeout(() => {
-document.getElementById("qayah-"+number+"-"+startAyah)?.scrollIntoView();
-}, 100);
-}
-}
-
 
 function showJuzs(){
-if(!quranData) return;
-document.getElementById("quranSearch").value="";
-document.getElementById("quranSuraList").innerHTML =
-quranData.juzs.map(j=>
-`<button class="sura-button" onclick="openSura(${j.sura},${j.ayah})">
-الجزء ${j.number}
-<span style="float:left;font-size:12px;color:#888">سورة ${quranData.suras[j.sura-1].name} • آية ${j.ayah}</span>
-</button>`
-).join("");
+ if(!quranData)return;
+ document.getElementById("quranSearch").value="";
+ document.getElementById("quranSuraList").innerHTML=quranData.juzs.map(j=>
+ `<button type="button" class="sura-button" onclick="openSura(${j.sura},${j.ayah})">
+ الجزء ${j.number}
+ <span>سورة ${quranData.suras[j.sura-1].name} • آية ${j.ayah}</span>
+ </button>`
+ ).join("");
 }
 
-let quranScrollReady = false;
-function trackQuranReading(){
-if(quranScrollReady) return;
-quranScrollReady = true;
-window.addEventListener("scroll",()=>{
-if(page!=="quran" || !quranData) return;
-const visible = [...document.querySelectorAll(".quran-ayah")];
-let last = null;
-for(const el of visible){
-if(el.getBoundingClientRect().top < window.innerHeight * 0.65)
-last = el;
-else break;
+function getQuranAyahIndex(sura,ayah){
+ return quranData.ayahs.findIndex(a=>a.sura===Number(sura)&&a.ayah===Number(ayah));
 }
-if(last){
-const match = last.id.match(/qayah-(\d+)-(\d+)/);
-if(match){
-localStorage.setItem("z_quran_last",JSON.stringify({
-sura:Number(match[1]),ayah:Number(match[2])
-}));
+
+function getPageForAyah(sura,ayah){
+ const target=getQuranAyahIndex(sura,ayah);
+ if(target<0)return 1;
+ let result=1;
+ for(let i=0;i<quranData.pages.length;i++){
+  const p=quranData.pages[i];
+  const idx=getQuranAyahIndex(p.sura,p.ayah);
+  if(idx<=target)result=p.number;
+  else break;
+ }
+ return result;
 }
+
+function openSura(number,startAyah=1){
+ if(!quranData)return;
+ const sura=quranData.suras.find(s=>s.number===Number(number));
+ if(!sura)return;
+ openQuranAtPage(getPageForAyah(number,startAyah));
 }
-},{passive:true});
+
+function continueQuran(){
+ if(!quranData)return;
+ let saved=1;
+ try{saved=Number(localStorage.getItem("z_quran_last_page")||1)}catch(e){}
+ openQuranAtPage(Math.max(1,Math.min(604,saved)));
 }
+
+function backToQuranIndex(){
+ document.getElementById("quranReaderScreen").classList.add("hidden");
+ document.getElementById("quranIndexScreen").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function openQuranAtPage(number){
+ if(!quranData)return;
+ currentQuranPage=Math.max(1,Math.min(604,Number(number)||1));
+ const start=quranData.pages[currentQuranPage-1];
+ const next=quranData.pages[currentQuranPage];
+ const startIndex=getQuranAyahIndex(start.sura,start.ayah);
+ const endIndex=next?getQuranAyahIndex(next.sura,next.ayah):quranData.ayahs.length;
+ if(startIndex<0||endIndex<0||endIndex<=startIndex){
+  console.error("حدود صفحة المصحف غير صحيحة",currentQuranPage);
+  return;
+ }
+ const verses=quranData.ayahs.slice(startIndex,endIndex);
+ const suraNames=[];
+ let content="";
+ for(const a of verses){
+  const sura=quranData.suras.find(s=>s.number===a.sura);
+  if(!sura)continue;
+  if(a.ayah===1){
+   content+=`<div class="quran-sura-heading">${sura.name}</div>`;
+   suraNames.push(sura.name);
+  }
+  content+=`<span class="quran-ayah">${a.text} <span class="quran-number">﴿${a.ayah}﴾</span> </span>`;
+ }
+ if(!suraNames.length){
+  const first=quranData.suras[start.sura-1];
+  suraNames.push(first.name);
+ }
+ document.getElementById("quranTitle").textContent=suraNames.join(" • ");
+ document.getElementById("quranReading").innerHTML=content;
+ document.getElementById("quranPageNumber").textContent="صفحة "+currentQuranPage+" من 604";
+ document.getElementById("quranPrev").disabled=currentQuranPage===1;
+ document.getElementById("quranNext").disabled=currentQuranPage===604;
+ document.getElementById("quranIndexScreen").classList.add("hidden");
+ document.getElementById("quranReaderScreen").classList.remove("hidden");
+ try{localStorage.setItem("z_quran_last_page",String(currentQuranPage))}catch(e){}
+ window.scrollTo(0,0);
+}
+
+function changeQuranPage(step){
+ const next=currentQuranPage+step;
+ if(next>=1&&next<=604)openQuranAtPage(next);
+}
+
 </script>
 </body>
 </html>
