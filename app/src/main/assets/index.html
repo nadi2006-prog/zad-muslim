@@ -119,15 +119,35 @@ header{position:sticky;top:0}
 .quran-page-controls button:disabled{opacity:.35;cursor:not-allowed}
 .hidden{display:none!important}
 
+
+/* تحسين الضغط ومنع الوميض الأزرق */
+*{-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
+button,.category,.drawer-link{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:active,.category:active{transform:scale(.975);filter:brightness(.96)}
+header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
+.header-title{flex:1;min-width:0}
+.header-back{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:9px;border-radius:14px;background:var(--soft);color:var(--ink);border:1px solid #B08A4355}
+.header-back.hidden{display:none!important}
+/* الرجوع أصبح في الهيدر */
+.back{display:none!important}
+
 </style>
 </head>
 <body>
 <header>
-<div>
+<button type="button" id="headerBack" class="header-back hidden" onclick="goBack()" aria-label="رجوع">
+<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+</button>
+<div class="header-title">
 <h1>زاد المسلم.</h1>
 <p>رفيقك في الذكر والطمأنينة</p>
 </div>
-<button type="button" class="iconbtn" onclick="openMenu()" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button type="button" class="iconbtn" onclick="openMenu()" aria-label="فتح القائمة">
+<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
 </header>
 
 <main>
@@ -284,7 +304,7 @@ const categories=[
 {id:"prayer",name:"بعد الصلاة",icon:"hands",desc:"الأذكار بعد الفريضة"},
 {id:"wudu",name:"أذكار الوضوء",icon:"droplet",desc:"عند الوضوء وبعده"},
 {id:"mosque",name:"أذكار المسجد",icon:"landmark",desc:"دخول المسجد والخروج منه"},
-{id:"home",name:"أذكار المنزل",icon:"home",desc:"دخول المنزل والخروج"},
+{id:"homeDhikr",name:"أذكار المنزل",icon:"home",desc:"دخول المنزل والخروج"},
 {id:"food",name:"أذكار الطعام",icon:"utensils",desc:"قبل الطعام وبعده"},
 {id:"travel",name:"أذكار السفر",icon:"plane",desc:"دعاء السفر"},
 {id:"duas",name:"أدعية قرآنية ونبوية",icon:"book-open",desc:"أدعية من القرآن والسنة"}
@@ -331,8 +351,8 @@ const data=[
 {c:"mosque",t:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.",n:1,s:"رواه مسلم – عند دخول المسجد"},
 {c:"mosque",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.",n:1,s:"رواه مسلم – عند الخروج من المسجد"},
 
-{c:"home",t:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.",n:1,s:"رواه أبو داود – عند دخول المنزل"},
-{c:"home",t:"السَّلَامُ عَلَيْكُمْ.",n:1,s:"القرآن الكريم – سورة النور: 61"},
+{c:"homeDhikr",t:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.",n:1,s:"رواه أبو داود – عند دخول المنزل"},
+{c:"homeDhikr",t:"السَّلَامُ عَلَيْكُمْ.",n:1,s:"القرآن الكريم – سورة النور: 61"},
 
 {c:"food",t:"بِسْمِ اللَّهِ.",n:1,s:"رواه أبو داود والترمذي – قبل الطعام"},
 {c:"food",t:"بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ.",n:1,s:"رواه أبو داود والترمذي – عند نسيان التسمية"},
@@ -421,6 +441,8 @@ function hideAll(){
 }
 function renderPage(p){
 page=p;hideAll();
+const headerBack=document.getElementById("headerBack");
+if(headerBack)headerBack.classList.toggle("hidden",p==="home");
 if(p==="home")document.getElementById("home").classList.remove("hidden");
 else if(p==="tasbih")document.getElementById("tasbih").classList.remove("hidden");
 else if(p==="settings")document.getElementById("settings").classList.remove("hidden");
@@ -517,9 +539,17 @@ async function loadQuran(){
  if(!quranData){
   list.innerHTML='<p>جاري تحميل المصحف...</p>';
   try{
-   const response=await fetch("quran/quran.json");
-   if(!response.ok) throw new Error("تعذر تحميل البيانات");
-   quranData=await response.json();
+   const quranText=await new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();
+    xhr.open("GET","quran/quran.json",true);
+    xhr.onload=()=>{
+     if(xhr.status===0||xhr.status===200)resolve(xhr.responseText);
+     else reject(new Error("فشل تحميل ملف القرآن: "+xhr.status));
+    };
+    xhr.onerror=()=>reject(new Error("تعذر الوصول إلى ملف القرآن"));
+    xhr.send();
+   });
+   quranData=JSON.parse(quranText);
    if(!Array.isArray(quranData.pages)||quranData.pages.length!==604)
     throw new Error("بيانات صفحات المصحف غير مكتملة");
   }catch(error){
