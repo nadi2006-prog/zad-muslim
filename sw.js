@@ -1,4 +1,5 @@
-const CACHE_NAME = "zad-muslim-v1";
+const CACHE_NAME = "zad-muslim-v2";
+
 const FILES = [
   "/zad-muslim/",
   "/zad-muslim/index.html",
@@ -15,7 +16,14 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys.filter(key => key.startsWith("zad-muslim-") && key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener("fetch", event => {
