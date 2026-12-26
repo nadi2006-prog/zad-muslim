@@ -1,0 +1,25 @@
+{
+  "id": "/zad-muslim/",
+  "name": "زاد المسلم",
+  "short_name": "زاد المسلم",
+  "description": "تطبيق للأذكار والأدعية اليومية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/zad-muslim/",
+  "scope": "/zad-muslim/",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": [
+    {
+      "src": "/zad-muslim/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/zad-muslim/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
