@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717">
+<link rel="manifest" href="/zad-muslim/manifest.json">
+<title>زاد المسلم</title>
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>navigator.serviceWorker.register("/zad-muslim/sw.js"));
+}
+</script>
+<style>
+:root{--bg:#f5f5f3;--surface:#fff;--ink:#171717;--accent:#252525;--soft:#e9e9e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:85px;transition:.2s}
+header{padding:22px 18px 15px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:25px;margin:0}
+header p{font-size:12px;color:var(--accent);margin:7px 0 0}
+button{border:0;border-radius:13px;padding:12px 16px;background:var(--accent);color:white;font-weight:bold;font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+.iconbtn{background:var(--surface);color:var(--ink);border:1px solid var(--soft);font-size:20px;padding:10px 13px}
+main{max-width:650px;margin:auto;padding:10px 16px}
+.hero{background:var(--ink);color:white;border-radius:23px;padding:24px 20px;margin-bottom:24px}
+.hero small{color:#ccc}
+.hero h2{font-size:25px;line-height:1.8;margin:12px 0}
+.hero p{color:#ccc;font-size:13px;line-height:1.9}
+.section-title{font-size:19px;margin:22px 2px 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.category{background:var(--surface);border:1px solid var(--soft);border-radius:18px;padding:17px 13px;cursor:pointer;min-height:112px}
+.category .symbol{font-size:25px;display:block;margin-bottom:13px}
+.category b{font-size:14px}
+.category small{display:block;color:#777;margin-top:7px;font-size:11px}
+.card{background:var(--surface);border:1px solid var(--soft);border-radius:18px;padding:17px;margin-bottom:13px}
+.arabic{font-size:21px;line-height:2.15;text-align:center;margin:17px 0;color:var(--ink)}
+.source{font-size:11px;color:#777;line-height:1.8}
+.card-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.card-actions button{font-size:12px;padding:10px 12px}
+.light{background:var(--soft);color:var(--ink)}
+input,select{width:100%;padding:14px;border:1px solid var(--soft);border-radius:13px;background:var(--surface);color:var(--ink);font-family:inherit;margin:8px 0 15px}
+.hidden{display:none!important}
+.center{text-align:center}
+.big-number{font-size:65px;font-weight:bold;margin:25px;color:var(--accent)}
+.circle{width:155px;height:155px;border-radius:50%;font-size:23px;border:8px solid var(--soft)}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.swatch{width:39px;height:39px;border-radius:50%;border:3px solid white;outline:1px solid #aaa}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--soft);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--ink);font-size:11px;padding:7px 9px}
+nav button.active{background:var(--soft)}
+.back{display:inline-flex;padding:12px 18px;margin-bottom:18px;border:1px solid var(--soft);border-radius:15px;background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 3px 12px #0001}.back:active{transform:scale(.96)}
+.empty{text-align:center;padding:30px;color:#777}
+footer{text-align:center;color:#888;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>زاد المسلم.</h1>
+<p>رفيقك في الذكر والطمأنينة</p>
+</div>
+<button class="iconbtn" onclick="showSettings()">⚙</button>
+</header>
+
+<main>
+<section id="home">
+<div class="hero">
+<small>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</small>
+<h2>اجعل يومك عامراً بذكر الله</h2>
+<p>أذكارك وأدعيتك وتسبيحاتك في مكان واحد، لتكون أقرب إلى الطمأنينة في كل وقت.</p>
+</div>
+<h2 class="section-title">مكتبة الأذكار</h2>
+<div class="grid" id="categories"></div>
+<h2 class="section-title">أدواتك اليومية</h2>
+<div class="grid">
+<div class="category" onclick="openPage('tasbih')"><span class="symbol">📿</span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
+<div class="category" onclick="openPage('favorites')"><span class="symbol">♡</span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
+<div class="category" onclick="openPage('all')"><span class="symbol">📚</span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
+<div class="category" onclick="showSettings()"><span class="symbol">🎨</span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
+</div>
+</section>
+
+<section id="reader" class="hidden">
+<button class="light back" onclick="goBack()">← رجوع</button>
+<h2 class="section-title" id="heading"></h2>
+<input id="search" placeholder="ابحث عن ذكر أو دعاء..." oninput="render()">
+<div id="items"></div>
+</section>
+
+<section id="tasbih" class="hidden center">
+<button class="light back" onclick="goBack()">← رجوع</button>
+<h2 class="section-title">السبحة الإلكترونية</h2>
+<div class="card">
+<select id="word" onchange="resetTasbih()">
+<option>سُبْحَانَ اللَّهِ</option>
+<option>الْحَمْدُ لِلَّهِ</option>
+<option>اللَّهُ أَكْبَرُ</option>
+<option>أَسْتَغْفِرُ اللَّهَ</option>
+<option>لَا إِلَهَ إِلَّا اللَّهُ</option>
+<option>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
+<option>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+<option>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
+</select>
+<div class="big-number" id="number">0</div>
+<button class="circle" onclick="addTasbih()">تسبيح</button>
+<p id="total">عدد التسبيحات: 0</p>
+<button class="light" onclick="resetTasbih()">تصفير العداد</button>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<button class="light back" onclick="goBack()">← رجوع</button>
+<h2 class="section-title">إعدادات التطبيق</h2>
+<div class="card">
+<h3>لون التطبيق</h3>
+<p class="source">اختر اللون الذي تفضله، وسيتغير مظهر التطبيق بالكامل.</p>
+<div class="palette" id="palette"></div>
+</div>
+<div class="card">
+<h3>حول التطبيق</h3>
+<p class="source">زاد المسلم – مكتبة للأذكار والأدعية والتسبيحات. المحتوى الأساسي يعمل دون اتصال بالإنترنت.</p>
+<p class="source">تصميم وتطوير: <strong>NADI</strong> ♛</p>
+</div>
+</section>
+
+<section id="favorites" class="hidden">
+<button class="light back" onclick="goBack()">← رجوع</button>
+<h2 class="section-title">الأذكار المفضلة</h2>
+<div id="favoriteItems"></div>
+</section>
+</main>
+
+<nav>
+<button onclick="openPage('home')" id="navhome" class="active">⌂<br>الرئيسية</button>
+<button onclick="openPage('morning')">☀<br>الصباح</button>
+<button onclick="openPage('evening')">☾<br>المساء</button>
+<button onclick="openPage('tasbih')">◉<br>السبحة</button>
+<button onclick="openPage('favorites')">♡<br>المفضلة</button>
+</nav>
+<footer>زاد المسلم • تصميم وتطوير NADI ♛</footer>
+
+<script>
+const categories=[
+{id:"morning",name:"أذكار الصباح",icon:"🌅",desc:"أذكار بداية اليوم"},
+{id:"evening",name:"أذكار المساء",icon:"🌙",desc:"أذكار المساء"},
+{id:"waking",name:"أذكار الاستيقاظ",icon:"☀️",desc:"عند الاستيقاظ"},
+{id:"sleep",name:"أذكار النوم",icon:"🌌",desc:"قبل النوم"},
+{id:"prayer",name:"بعد الصلاة",icon:"🤲",desc:"الأذكار بعد الفريضة"},
+{id:"wudu",name:"أذكار الوضوء",icon:"💧",desc:"عند الوضوء وبعده"},
+{id:"mosque",name:"أذكار المسجد",icon:"🕌",desc:"دخول المسجد والخروج منه"},
+{id:"home",name:"أذكار المنزل",icon:"🏠",desc:"دخول المنزل والخروج"},
+{id:"food",name:"أذكار الطعام",icon:"🍽️",desc:"قبل الطعام وبعده"},
+{id:"travel",name:"أذكار السفر",icon:"✈️",desc:"دعاء السفر"},
+{id:"duas",name:"أدعية قرآنية ونبوية",icon:"📖",desc:"أدعية من القرآن والسنة"}
+];
+
+const data=[
+{c:"morning",t:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:1,s:"رواه مسلم – كتاب الذكر والدعاء"},
+{c:"morning",t:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.",n:1,s:"رواه أبو داود والترمذي"},
+{c:"morning",t:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.",n:3,s:"رواه أبو داود والترمذي"},
+{c:"morning",t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",n:100,s:"رواه مسلم"},
+{c:"morning",t:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",n:3,s:"سورة الإخلاص – تُقرأ مع المعوذتين"},
+{c:"morning",t:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.",n:3,s:"سورة الفلق"},
+{c:"morning",t:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.",n:3,s:"سورة الناس"},
+{c:"morning",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",n:1,s:"رواه أبو داود وابن ماجه"},
+{c:"morning",t:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",n:1,s:"رواه أبو داود"},
+{c:"morning",t:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.",n:7,s:"رواه أبو داود – في إسناده كلام"},
+{c:"morning",t:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",n:4,s:"رواه أبو داود – ورد في حديث الذكر أربع مرات"},
+
+{c:"evening",t:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:1,s:"رواه مسلم – كتاب الذكر والدعاء"},
+{c:"evening",t:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.",n:1,s:"رواه أبو داود والترمذي"},
+{c:"evening",t:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.",n:3,s:"رواه مسلم"},
+{c:"evening",t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",n:100,s:"رواه مسلم"},
+{c:"evening",t:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.",n:3,s:"سورة الإخلاص – تُقرأ مع المعوذتين"},
+{c:"evening",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ.",n:1,s:"رواه أبو داود وابن ماجه"},
+
+{c:"waking",t:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.",n:1,s:"رواه البخاري"},
+{c:"sleep",t:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",n:1,s:"رواه البخاري"},
+{c:"sleep",t:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.",n:3,s:"رواه أبو داود والترمذي"},
+{c:"sleep",t:"سُبْحَانَ اللَّهِ.",n:33,s:"من تسبيح فاطمة قبل النوم – البخاري ومسلم"},
+{c:"sleep",t:"الْحَمْدُ لِلَّهِ.",n:33,s:"من تسبيح فاطمة قبل النوم – البخاري ومسلم"},
+{c:"sleep",t:"اللَّهُ أَكْبَرُ.",n:34,s:"من تسبيح فاطمة قبل النوم – البخاري ومسلم"},
+{c:"sleep",t:"آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ... (آخر آيتين من سورة البقرة).",n:1,s:"سورة البقرة – آخر آيتين، رواه البخاري ومسلم"},
+
+{c:"prayer",t:"أَسْتَغْفِرُ اللَّهَ.",n:3,s:"رواه مسلم – بعد الصلاة"},
+{c:"prayer",t:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.",n:1,s:"رواه مسلم"},
+{c:"prayer",t:"سُبْحَانَ اللَّهِ.",n:33,s:"رواه مسلم – التسبيح بعد الصلاة"},
+{c:"prayer",t:"الْحَمْدُ لِلَّهِ.",n:33,s:"رواه مسلم – التسبيح بعد الصلاة"},
+{c:"prayer",t:"اللَّهُ أَكْبَرُ.",n:33,s:"رواه مسلم – التسبيح بعد الصلاة"},
+{c:"prayer",t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:1,s:"رواه مسلم – تمام المئة بعد التسبيح"},
+
+{c:"wudu",t:"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.",n:1,s:"رواه مسلم – بعد الوضوء"},
+{c:"wudu",t:"اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.",n:1,s:"رواه الترمذي – بعد الوضوء"},
+
+{c:"mosque",t:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.",n:1,s:"رواه مسلم – عند دخول المسجد"},
+{c:"mosque",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.",n:1,s:"رواه مسلم – عند الخروج من المسجد"},
+
+{c:"home",t:"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا.",n:1,s:"رواه أبو داود – عند دخول المنزل"},
+{c:"home",t:"السَّلَامُ عَلَيْكُمْ.",n:1,s:"القرآن الكريم – سورة النور: 61"},
+
+{c:"food",t:"بِسْمِ اللَّهِ.",n:1,s:"رواه أبو داود والترمذي – قبل الطعام"},
+{c:"food",t:"بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ.",n:1,s:"رواه أبو داود والترمذي – عند نسيان التسمية"},
+{c:"food",t:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.",n:1,s:"رواه أبو داود والترمذي – بعد الطعام"},
+
+{c:"travel",t:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ.",n:1,s:"القرآن الكريم – الزخرف: 13-14، ودعاء السفر في صحيح مسلم"},
+{c:"travel",t:"اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى.",n:1,s:"رواه مسلم – من دعاء السفر"},
+
+{c:"duas",t:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.",n:1,s:"سورة البقرة: 201"},
+{c:"duas",t:"رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي.",n:1,s:"سورة طه: 25-26"},
+{c:"duas",t:"رَبِّ زِدْنِي عِلْمًا.",n:1,s:"سورة طه: 114"},
+{c:"duas",t:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ.",n:1,s:"سورة آل عمران: 8"},
+{c:"duas",t:"رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ.",n:1,s:"سورة القصص: 24"},
+{c:"duas",t:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ.",n:1,s:"سورة الأنبياء: 87"},
+{c:"duas",t:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ.",n:1,s:"سورة الأعراف: 23"},
+{c:"duas",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى.",n:1,s:"رواه مسلم"},
+{c:"duas",t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.",n:1,s:"رواه أبو داود والنسائي"},
+{c:"duas",t:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ.",n:1,s:"رواه الترمذي"},
+
+{c:"morning",t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.",n:1,s:"آية الكرسي – البقرة: 255"},
+{c:"evening",t:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.",n:1,s:"آية الكرسي – البقرة: 255"},
+{c:"morning",t:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",n:1,s:"سيد الاستغفار – صحيح البخاري"},
+{c:"evening",t:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",n:1,s:"سيد الاستغفار – صحيح البخاري"},
+{c:"evening",t:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.",n:1,s:"حصن المسلم – ذكر المساء"},
+{c:"evening",t:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.",n:4,s:"أبو داود – ذكر المساء"},
+{c:"morning",t:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.",n:3,s:"أبو داود – أذكار الصباح"},
+{c:"evening",t:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.",n:3,s:"أبو داود – أذكار المساء"},
+{c:"morning",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",n:1,s:"أبو داود وابن ماجه – دعاء العفو والعافية"},
+{c:"evening",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",n:1,s:"أبو داود وابن ماجه – دعاء العفو والعافية"},
+{c:"morning",t:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",n:1,s:"أبو داود والترمذي – دعاء الصباح والمساء"},
+{c:"evening",t:"اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.",n:1,s:"أبو داود والترمذي – دعاء الصباح والمساء"},
+{c:"morning",t:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",n:3,s:"أبو داود والترمذي"},
+{c:"evening",t:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.",n:3,s:"أبو داود والترمذي"},
+{c:"morning",t:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِيَ كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",n:1,s:"النسائي في السنن الكبرى – دعاء"},
+{c:"evening",t:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِيَ كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.",n:1,s:"النسائي في السنن الكبرى – دعاء"},
+{c:"morning",t:"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",n:1,s:"مسند أحمد – ذكر الصباح"},
+{c:"evening",t:"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",n:1,s:"مسند أحمد – ذكر المساء"},
+{c:"morning",t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:10,s:"أحمد – فضل التهليل صباحًا ومساءً"},
+{c:"evening",t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:10,s:"أحمد – فضل التهليل صباحًا ومساءً"},
+{c:"morning",t:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",n:100,s:"صحيح البخاري ومسلم – مئة مرة في اليوم"},
+{c:"morning",t:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.",n:3,s:"صحيح مسلم – ذكر الصباح"},
+{c:"morning",t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",n:1,s:"ابن ماجه – بعد صلاة الصبح"},
+{c:"morning",t:"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.",n:100,s:"صحيح البخاري ومسلم – الاستغفار في اليوم"}
+
+];
+
+let page="home";
+let pageHistory=[];
+let isGoingBack=false;
+let counts=JSON.parse(localStorage.getItem("z_counts")||"{}");
+let fav=JSON.parse(localStorage.getItem("z_fav")||"[]");
+let tasbih=Number(localStorage.getItem("z_tasbih")||0);
+let palette=[
+{bg:"#f5f5f3",surface:"#ffffff",ink:"#171717",accent:"#252525",soft:"#e9e9e7"},
+{bg:"#f3f6fb",surface:"#ffffff",ink:"#17243a",accent:"#4269a8",soft:"#e4ebf7"},
+{bg:"#f1f6f2",surface:"#ffffff",ink:"#193426",accent:"#39785a",soft:"#e2eee5"},
+{bg:"#f6f2f9",surface:"#ffffff",ink:"#32233e",accent:"#8059a2",soft:"#eee5f4"},
+{bg:"#f8f2f3",surface:"#ffffff",ink:"#3b2028",accent:"#8c4659",soft:"#f0e3e7"},
+{bg:"#f7f5ef",surface:"#ffffff",ink:"#302a20",accent:"#a58a52",soft:"#eee9dc"}
+];
+function applyTheme(i){
+let p=palette[i]||palette[0];
+for(let k in p)document.documentElement.style.setProperty("--"+k,p[k]);
+localStorage.setItem("z_theme",i);
+}
+applyTheme(Number(localStorage.getItem("z_theme")||0));
+
+function buildCategories(){
+document.getElementById("categories").innerHTML=categories.map(x=>
+`<div class="category" onclick="openPage('${x.id}')"><span class="symbol">${x.icon}</span><b>${x.name}</b><small>${x.desc}</small></div>`
+).join("");
+}
+buildCategories();
+
+function hideAll(){
+["home","reader","tasbih","settings","favorites"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+function openPage(p){
+if(p===page)return;
+if(!isGoingBack){
+pageHistory.push(page);
+history.pushState({zad:true,page:p},"","#"+p);
+}
+isGoingBack=false;
+page=p;hideAll();
+if(p==="home")document.getElementById("home").classList.remove("hidden");
+else if(p==="tasbih")document.getElementById("tasbih").classList.remove("hidden");
+else if(p==="settings")document.getElementById("settings").classList.remove("hidden");
+else if(p==="favorites"){
+document.getElementById("favorites").classList.remove("hidden");
+renderFavorites();
+}
+else{
+document.getElementById("reader").classList.remove("hidden");
+let cat=categories.find(x=>x.id===p);
+document.getElementById("heading").textContent=cat?cat.name:"جميع الأذكار";
+document.getElementById("search").value="";
+render();
+}
+window.scrollTo(0,0);
+}
+function goBack(){if(!pageHistory.length)return;let previous=pageHistory.pop();isGoingBack=true;openPage(previous)}
+
+history.replaceState({zad:true},"","#home");
+window.addEventListener("popstate",()=>{
+if(pageHistory.length){
+goBack();
+}else if(page!=="home"){
+isGoingBack=true;
+openPage("home");
+}
+history.pushState({zad:true},"","#"+page);
+});
+function showSettings(){
+openPage("settings");
+document.getElementById("palette").innerHTML=palette.map((p,i)=>
+`<button class="swatch" style="background:${p.accent}" title="لون ${i+1}" onclick="applyTheme(${i})"></button>`
+).join("");
+}
+function cardHTML(a,i){
+let done=counts[i]||0;
+return `<article class="card">
+<div class="source">${a.s} • التكرار الوارد: ${a.n}</div>
+<div class="arabic">${a.t}</div>
+<div class="card-actions">
+<button onclick="repeat(${i})">${done>=a.n?"اكتمل ✓":"تم الذكر "+done+"/"+a.n}</button>
+<button class="light" onclick="favorite(${i})">${fav.includes(i)?"♥ محفوظ":"♡ المفضلة"}</button>
+</div></article>`;
+}
+function render(){
+let q=document.getElementById("search").value.trim();
+let list=data.map((a,i)=>({a,i})).filter(x=>
+(page==="all"||x.a.c===page)&&
+(x.a.t.includes(q)||x.a.s.includes(q))
+);
+document.getElementById("items").innerHTML=list.length?list.map(x=>cardHTML(x.a,x.i)).join(""):'<div class="empty">لا توجد نتائج مطابقة.</div>';
+}
+function repeat(i){
+counts[i]=Math.min((counts[i]||0)+1,data[i].n);
+localStorage.setItem("z_counts",JSON.stringify(counts));
+render();
+}
+function favorite(i){
+fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];
+localStorage.setItem("z_fav",JSON.stringify(fav));
+if(page==="favorites")renderFavorites();else render();
+}
+function renderFavorites(){
+let list=fav.filter(i=>data[i]).map(i=>cardHTML(data[i],i)).join("");
+document.getElementById("favoriteItems").innerHTML=list||'<div class="empty">لم تضف أذكاراً للمفضلة بعد.</div>';
+}
+function addTasbih(){
+tasbih++;
+localStorage.setItem("z_tasbih",tasbih);
+document.getElementById("number").textContent=tasbih;
+document.getElementById("total").textContent="عدد التسبيحات: "+tasbih;
+}
+function resetTasbih(){
+tasbih=0;
+localStorage.setItem("z_tasbih",0);
+document.getElementById("number").textContent=0;
+document.getElementById("total").textContent="عدد التسبيحات: 0";
+}
+document.getElementById("number").textContent=tasbih;
+document.getElementById("total").textContent="عدد التسبيحات: "+tasbih;
+</script>
+</body>
+</html>

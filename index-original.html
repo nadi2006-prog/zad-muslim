@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/zad-muslim/sw.js"));}</script>
+<link rel="manifest" href="/zad-muslim/manifest.json">
+<meta name="theme-color" content="#101b19">
+<title>زاد المسلم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b19;color:#f5f1e8;font-family:Tahoma,Arial;padding-bottom:75px}
+header{text-align:center;padding:28px;background:linear-gradient(135deg,#294638,#101b19)}
+header h1{color:#dfbd70;margin:0}
+header p{color:#b9c9be;font-size:13px}
+main{max-width:600px;margin:auto;padding:16px}
+h2{color:#dfbd70;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1c3028;border:1px solid #385044;border-radius:15px;padding:17px;margin-bottom:12px}
+.menu{text-align:center;cursor:pointer}
+.menu span{font-size:28px;display:block;margin-bottom:10px}
+.menu b{font-size:14px}
+button{background:#d8b66a;color:#142019;border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+.secondary{background:#30483b;color:white}
+.arabic{font-size:21px;line-height:2.1;text-align:center;margin:20px 0}
+small{color:#b9c9be}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+nav{position:fixed;bottom:0;left:0;right:0;background:#192a22;display:flex;justify-content:space-around;padding:10px}
+nav button{background:transparent;color:#dfbd70;padding:8px}
+#number{font-size:60px;color:#dfbd70;margin:25px}
+.circle{width:150px;height:150px;border-radius:50%;font-size:23px}
+.center{text-align:center}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #385044;background:#1c3028;color:white;margin:10px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>☪ زاد المسلم</h1>
+<p>طمأنينة لقلبك وذكر لربك</p>
+<div id="date"></div>
+</header>
+<main>
+<section id="home">
+<div class="card">
+<h2>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</h2>
+<p>ابدأ يومك بذكر الله واجعل لسانك رطباً بذكره.</p>
+</div>
+<h2>الأقسام الرئيسية</h2>
+<div class="grid">
+<div class="card menu" onclick="openPage('morning')"><span>🌅</span><b>أذكار الصباح</b></div>
+<div class="card menu" onclick="openPage('evening')"><span>🌙</span><b>أذكار المساء</b></div>
+<div class="card menu" onclick="openPage('duas')"><span>🤲</span><b>الأدعية</b></div>
+<div class="card menu" onclick="openPage('tasbih')"><span>📿</span><b>السبحة</b></div>
+<div class="card menu" onclick="openPage('favorites')"><span>❤️</span><b>المفضلة</b></div>
+<div class="card menu" onclick="openPage('all')"><span>📖</span><b>كل الأذكار</b></div>
+</div>
+</section>
+<section id="reader" class="hidden">
+<button class="secondary" onclick="openPage('home')">الرئيسية</button>
+<h2 id="heading"></h2>
+<input id="search" placeholder="ابحث عن ذكر..." oninput="render()">
+<div id="items"></div>
+</section>
+<section id="tasbih" class="hidden center">
+<button class="secondary" onclick="openPage('home')">الرئيسية</button>
+<h2>السبحة الإلكترونية</h2>
+<div class="card">
+<select id="word" onchange="reset()" style="background:#20392c;color:white;padding:12px;border-radius:10px">
+<option>سُبْحَانَ اللَّهِ</option>
+<option>الْحَمْدُ لِلَّهِ</option>
+<option>اللَّهُ أَكْبَرُ</option>
+<option>أَسْتَغْفِرُ اللَّهَ</option>
+<option>لَا إِلَهَ إِلَّا اللَّهُ</option>
+<option>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</option>
+</select>
+<div id="number">0</div>
+<button class="circle" onclick="add()">تسبيح</button>
+<p id="total">عدد التسبيحات: 0</p>
+<button class="secondary" onclick="reset()">تصفير</button>
+</div>
+</section>
+</main>
+<nav>
+<button onclick="openPage('home')">⌂ الرئيسية</button>
+<button onclick="openPage('morning')">🌅 الصباح</button>
+<button onclick="openPage('evening')">🌙 المساء</button>
+<button onclick="openPage('tasbih')">📿 السبحة</button>
+</nav>
+<script>
+const data=[
+["morning","أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1,"رواه مسلم"],
+["morning","اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",1,"أبو داود والترمذي"],
+["morning","رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.",3,"أبو داود والترمذي"],
+["morning","سبحان الله وبحمده.",100,"رواه مسلم"],
+["morning","قل هو الله أحد، الله الصمد، لم يلد ولم يولد، ولم يكن له كفواً أحد.",3,"سورة الإخلاص"],
+["evening","أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.",1,"رواه مسلم"],
+["evening","اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",1,"أبو داود والترمذي"],
+["evening","أعوذ بكلمات الله التامات من شر ما خلق.",3,"رواه مسلم"],
+["evening","سبحان الله وبحمده.",100,"رواه مسلم"],
+["duas","ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.",1,"البقرة: 201"],
+["duas","رب اشرح لي صدري ويسر لي أمري.",1,"طه: 25-26"],
+["duas","رب زدني علماً.",1,"طه: 114"],
+["duas","اللهم إني أسألك العفو والعافية في الدنيا والآخرة.",1,"أبو داود"],
+["duas","اللهم اغفر لي ولوالدي وللمؤمنين.",1,"دعاء"]
+];
+let page="home",counts={},fav=JSON.parse(localStorage.getItem("fav")||"[]"),n=0;
+document.getElementById("date").textContent=new Date().toLocaleDateString("ar");
+function openPage(p){
+page=p;
+document.getElementById("home").classList.toggle("hidden",p!=="home");
+document.getElementById("reader").classList.toggle("hidden",!["morning","evening","duas","all","favorites"].includes(p));
+document.getElementById("tasbih").classList.toggle("hidden",p!=="tasbih");
+if(p!=="home"&&p!=="tasbih"){
+document.getElementById("heading").textContent={morning:"أذكار الصباح",evening:"أذكار المساء",duas:"الأدعية",all:"جميع الأذكار",favorites:"المفضلة"}[p];
+document.getElementById("search").value="";
+render();
+}
+window.scrollTo(0,0);
+}
+function render(){
+let q=document.getElementById("search").value;
+let html="";
+data.forEach((a,i)=>{
+if((page==="all"||page===a[0]||(page==="favorites"&&fav.includes(i)))&&a[1].includes(q)){
+html+=`<div class="card"><small>${a[3]} · التكرار ${a[2]}</small><div class="arabic">${a[1]}</div><div class="actions"><button onclick="repeat(${i})">تسبيح ${counts[i]||0}/${a[2]}</button><button class="secondary" onclick="favorite(${i})">${fav.includes(i)?"♥ محفوظ":"♡ المفضلة"}</button></div></div>`;
+}
+});
+document.getElementById("items").innerHTML=html||"<p>لا توجد نتائج.</p>";
+}
+function repeat(i){counts[i]=Math.min((counts[i]||0)+1,data[i][2]);render()}
+function favorite(i){
+fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];
+localStorage.setItem("fav",JSON.stringify(fav));render();
+}
+function add(){n++;document.getElementById("number").textContent=n;document.getElementById("total").textContent="عدد التسبيحات: "+n}
+function reset(){n=0;document.getElementById("number").textContent=0;document.getElementById("total").textContent="عدد التسبيحات: 0"}
+</script>
+</body>
+</html>
+
