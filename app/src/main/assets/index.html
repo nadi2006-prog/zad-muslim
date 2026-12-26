@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#173C2D">
 <link rel="manifest" href="/zad-muslim/manifest.json">
 <title>زاد المسلم</title>
 <script>
@@ -12,32 +12,32 @@ window.addEventListener("load",()=>navigator.serviceWorker.register("/zad-muslim
 }
 </script>
 <style>
-:root{--bg:#f5f5f3;--surface:#fff;--ink:#171717;--accent:#252525;--soft:#e9e9e7}
+:root{--bg:#F5F0E4;--surface:#FFFCF5;--ink:#173C2D;--accent:#B08A43;--soft:#E6EDDF}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:85px;transition:.2s}
-header{padding:22px 18px 15px;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:25px;margin:0}
-header p{font-size:12px;color:var(--accent);margin:7px 0 0}
-button{border:0;border-radius:13px;padding:12px 16px;background:var(--accent);color:white;font-weight:bold;font-family:inherit;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding-bottom:0;transition:.2s}
+header{padding:22px 18px 17px;display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-bottom:1px solid #B08A4333}
+header h1{font-size:25px;margin:0;color:var(--ink)}
+header p{font-size:12px;color:#8B754C;margin:7px 0 0}
+button{border:0;border-radius:13px;padding:12px 16px;background:var(--ink);color:#FFFCF5;font-weight:bold;font-family:inherit;cursor:pointer;transition:.2s}
 button:active{transform:scale(.97)}
-.iconbtn{background:var(--surface);color:var(--ink);border:1px solid var(--soft);font-size:20px;padding:10px 13px}
+.iconbtn{width:46px;height:46px;display:grid;place-items:center;background:var(--ink);color:#D9BD7B;border:1px solid #B08A4366;padding:10px;border-radius:14px}
 main{max-width:650px;margin:auto;padding:10px 16px}
-.hero{background:var(--ink);color:white;border-radius:23px;padding:24px 20px;margin-bottom:24px}
-.hero small{color:#ccc}
+.hero{background:linear-gradient(145deg,#173C2D,#214C39);color:#FFFCF5;border:1px solid #B08A4377;border-radius:23px;padding:27px 21px;margin-bottom:25px;box-shadow:0 12px 28px #173C2D18}
+.hero small{color:#D9BD7B;font-size:13px}
 .hero h2{font-size:25px;line-height:1.8;margin:12px 0}
-.hero p{color:#ccc;font-size:13px;line-height:1.9}
-.section-title{font-size:19px;margin:22px 2px 13px}
+.hero p{color:#E6EDDF;font-size:13px;line-height:1.9}
+.section-title{font-size:19px;margin:24px 2px 14px;color:var(--ink);border-right:3px solid var(--accent);padding-right:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.category{background:var(--surface);border:1px solid var(--soft);border-radius:18px;padding:17px 13px;cursor:pointer;min-height:112px}
-.category .symbol{font-size:25px;display:block;margin-bottom:13px}
-.category b{font-size:14px}
-.category small{display:block;color:#777;margin-top:7px;font-size:11px}
-.card{background:var(--surface);border:1px solid var(--soft);border-radius:18px;padding:17px;margin-bottom:13px}
+.category{background:var(--surface);border:1px solid #B08A4340;border-radius:18px;padding:18px 14px;cursor:pointer;min-height:118px;box-shadow:0 5px 15px #173C2D08;transition:.2s}
+.category .symbol{width:30px;height:30px;color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.category b{font-size:14px;color:var(--ink)}
+.category small{display:block;color:#887F6E;margin-top:7px;font-size:11px}
+.card{background:var(--surface);border:1px solid #B08A4338;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 16px #173C2D08}
 .arabic{font-size:21px;line-height:2.15;text-align:center;margin:17px 0;color:var(--ink)}
-.source{font-size:11px;color:#777;line-height:1.8}
+.source{font-size:11px;color:#887F6E;line-height:1.8}
 .card-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .card-actions button{font-size:12px;padding:10px 12px}
-.light{background:var(--soft);color:var(--ink)}
+.light{background:var(--soft);color:var(--ink);border:1px solid #B08A4333}
 input,select{width:100%;padding:14px;border:1px solid var(--soft);border-radius:13px;background:var(--surface);color:var(--ink);font-family:inherit;margin:8px 0 15px}
 .hidden{display:none!important}
 .center{text-align:center}
@@ -45,12 +45,63 @@ input,select{width:100%;padding:14px;border:1px solid var(--soft);border-radius:
 .circle{width:155px;height:155px;border-radius:50%;font-size:23px;border:8px solid var(--soft)}
 .palette{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .swatch{width:39px;height:39px;border-radius:50%;border:3px solid white;outline:1px solid #aaa}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--soft);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:transparent;color:var(--ink);font-size:11px;padding:7px 9px}
-nav button.active{background:var(--soft)}
+
+/* القائمة الجانبية */
+.drawer-overlay{position:fixed;inset:0;background:#10251dcc;z-index:20;opacity:0;visibility:hidden;transition:.25s}
+.drawer-overlay.open{opacity:1;visibility:visible}
+.side-drawer{position:fixed;z-index:21;top:0;right:0;left:auto;width:min(82vw,330px);height:100vh;height:100dvh;background:var(--surface);border-left:1px solid #B08A4377;border-right:0;box-shadow:-10px 0 35px #0002;transform:translateX(105%);transition:transform .28s ease;padding:22px 17px;overflow-y:auto}
+.side-drawer.open{transform:translateX(0)}
+.drawer-head{background:linear-gradient(145deg,#173C2D,#214C39);color:#FFFCF5;border:1px solid #B08A4377;border-radius:19px;padding:22px 17px;margin-bottom:20px}
+.drawer-head strong{font-size:21px;display:block}
+.drawer-head small{display:block;color:#D9BD7B;margin-top:8px}
+.drawer-link{width:100%;display:flex;align-items:center;gap:13px;text-align:right;background:transparent;color:var(--ink);padding:14px 12px;border-radius:13px;margin:4px 0}
+.drawer-link:active,.drawer-link:hover{background:var(--soft)}
+.drawer-link .symbol{width:25px;height:25px;color:var(--accent);display:flex;align-items:center;justify-content:center}
+.drawer-divider{height:1px;background:#B08A4333;margin:13px 5px}
+
 .back{display:inline-flex;padding:12px 18px;margin-bottom:18px;border:1px solid var(--soft);border-radius:15px;background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 3px 12px #0001}.back:active{transform:scale(.96)}
 .empty{text-align:center;padding:30px;color:#777}
 footer{text-align:center;color:#888;font-size:11px;padding:20px}
+
+@font-face{
+font-family:Uthmani;
+src:url('fonts/uthmanic-hafs-v22.ttf') format('truetype');
+}
+.quran-reading{
+font-family:Uthmani,serif;
+font-size:27px;
+line-height:2.2;
+text-align:justify;
+direction:rtl;
+}
+.quran-ayah{
+padding:12px 5px;
+border-bottom:1px solid var(--soft);
+}
+.quran-number{
+display:inline-flex;
+font-family:Arial,sans-serif;
+font-size:13px;
+color:var(--accent);
+border:1px solid var(--accent);
+border-radius:50%;
+width:27px;
+height:27px;
+align-items:center;
+justify-content:center;
+margin:0 5px;
+}
+.sura-button{
+width:100%;
+text-align:right;
+padding:14px;
+margin:4px 0;
+background:var(--surface);
+color:var(--ink);
+border:1px solid var(--soft);
+border-radius:12px;
+}
+
 </style>
 </head>
 <body>
@@ -59,7 +110,7 @@ footer{text-align:center;color:#888;font-size:11px;padding:20px}
 <h1>زاد المسلم.</h1>
 <p>رفيقك في الذكر والطمأنينة</p>
 </div>
-<button class="iconbtn" onclick="showSettings()">⚙</button>
+<button class="iconbtn" onclick="openMenu()" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 
 <main>
@@ -71,12 +122,20 @@ footer{text-align:center;color:#888;font-size:11px;padding:20px}
 </div>
 <h2 class="section-title">مكتبة الأذكار</h2>
 <div class="grid" id="categories"></div>
+<h2 class="section-title">القرآن الكريم</h2>
+<div class="grid">
+<div class="category" onclick="openPage('quran')">
+<span class="symbol">${svgIcon("book")}</span>
+<b>المصحف الشريف</b>
+<small>114 سورة • 30 جزءاً</small>
+</div>
+</div>
 <h2 class="section-title">أدواتك اليومية</h2>
 <div class="grid">
-<div class="category" onclick="openPage('tasbih')"><span class="symbol">📿</span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
-<div class="category" onclick="openPage('favorites')"><span class="symbol">♡</span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
-<div class="category" onclick="openPage('all')"><span class="symbol">📚</span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
-<div class="category" onclick="showSettings()"><span class="symbol">🎨</span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
+<div class="category" onclick="openPage('tasbih')"><span class="symbol">${svgIcon("counter")}</span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
+<div class="category" onclick="openPage('favorites')"><span class="symbol">${svgIcon("heart")}</span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
+<div class="category" onclick="openPage('all')"><span class="symbol">${svgIcon("library")}</span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
+<div class="category" onclick="showSettings()"><span class="symbol">${svgIcon("settings")}</span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
 </div>
 </section>
 
@@ -85,6 +144,24 @@ footer{text-align:center;color:#888;font-size:11px;padding:20px}
 <h2 class="section-title" id="heading"></h2>
 <input id="search" placeholder="ابحث عن ذكر أو دعاء..." oninput="render()">
 <div id="items"></div>
+</section>
+
+
+<section id="quranPage" class="hidden">
+<button class="light back" onclick="goBack()">← رجوع</button>
+<h2 class="section-title">المصحف الشريف</h2>
+<div class="card">
+<div class="grid">
+<button onclick="filterSuras()">فهرس السور</button>
+<button onclick="showJuzs()">فهرس الأجزاء</button>
+</div>
+<input id="quranSearch" placeholder="ابحث عن سورة..." oninput="filterSuras()">
+<div id="quranSuraList" class="grid"></div>
+</div>
+<div class="card">
+<h3 id="quranTitle">اختر سورة للقراءة</h3>
+<div id="quranReading" class="quran-reading"></div>
+</div>
 </section>
 
 <section id="tasbih" class="hidden center">
@@ -130,28 +207,57 @@ footer{text-align:center;color:#888;font-size:11px;padding:20px}
 </section>
 </main>
 
-<nav>
-<button onclick="openPage('home')" id="navhome" class="active">⌂<br>الرئيسية</button>
-<button onclick="openPage('morning')">☀<br>الصباح</button>
-<button onclick="openPage('evening')">☾<br>المساء</button>
-<button onclick="openPage('tasbih')">◉<br>السبحة</button>
-<button onclick="openPage('favorites')">♡<br>المفضلة</button>
-</nav>
+<div id="drawerOverlay" class="drawer-overlay" onclick="closeMenu()"></div>
+<aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+<div class="drawer-head"><strong>زاد المسلم</strong><small>رفيقك في الذكر والطمأنينة</small><small>NADI ♛</small></div>
+<button class="drawer-link" onclick="openPage('home')"><span class="symbol">${svgIcon("home")}</span>الرئيسية</button>
+<button class="drawer-link" onclick="openPage('all')"><span class="symbol">${svgIcon("library")}</span>مكتبة الأذكار</button>
+<button class="drawer-link" onclick="openPage('morning')"><span class="symbol">${svgIcon("sunrise")}</span>أذكار الصباح</button>
+<button class="drawer-link" onclick="openPage('evening')"><span class="symbol">${svgIcon("moon")}</span>أذكار المساء</button>
+<button class="drawer-link" onclick="openPage('quran')"><span class="symbol">${svgIcon("book")}</span>المصحف الشريف</button>
+<button class="drawer-link" onclick="openPage('tasbih')"><span class="symbol">${svgIcon("counter")}</span>السبحة الإلكترونية</button>
+<button class="drawer-link" onclick="openPage('favorites')"><span class="symbol">${svgIcon("heart")}</span>الأذكار المفضلة</button>
+<div class="drawer-divider"></div>
+<button class="drawer-link" onclick="showSettings()"><span class="symbol">${svgIcon("settings")}</span>الإعدادات</button>
+</aside>
 <footer>زاد المسلم • تصميم وتطوير NADI ♛</footer>
 
 <script>
+
+function svgIcon(name){
+const paths={
+"sunrise":'<path d="M3 18h18M5 14a7 7 0 0 1 14 0M12 2v3M5 7l2 2m12-2-2 2"/>',
+"moon":'<path d="M20 14A8 8 0 0 1 10 4 8 8 0 1 0 20 14Z"/>',
+"sun":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/>',
+"moon-star":'<path d="M20 14A8 8 0 0 1 10 4 8 8 0 1 0 20 14Z"/><path d="m17 3 .7 1.5 1.5.5-1.5.7-.7 1.5-.6-1.5-1.5-.7 1.5-.5Z"/>',
+"hands":'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7h-2c-2 0-3-1-4-3l-3-5a1.5 1.5 0 0 1 3-2l1 2"/>',
+"droplet":'<path d="M12 22a7 7 0 0 0 7-7c0-4-7-13-7-13S5 11 5 15a7 7 0 0 0 7 7Z"/>',
+"landmark":'<path d="m3 10 9-7 9 7M4 10h16M5 20h14M7 10v10m5-10v10m5-10v10"/>',
+"home":'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+"utensils":'<path d="M7 2v8m4-8v8M7 6h4M9 10v12M17 2v20m0-20c3 3 3 8 0 10"/>',
+"plane":'<path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/>',
+"book":'<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5ZM4 4.5v17"/>',
+"book-open":'<path d="M12 7v14M3 5c4-2 7-1 9 2 2-3 5-4 9-2v14c-4-2-7-1-9 2-2-3-5-4-9-2Z"/>',
+"counter":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+"heart":'<path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/>',
+"library":'<path d="M4 5h16v15H4zM8 2v3m8-3v3M8 9h8m-8 4h8m-8 4h5"/>',
+"settings":'<circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1Z"/>'
+};
+return '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.book)+'</svg>';
+}
+
 const categories=[
-{id:"morning",name:"أذكار الصباح",icon:"🌅",desc:"أذكار بداية اليوم"},
-{id:"evening",name:"أذكار المساء",icon:"🌙",desc:"أذكار المساء"},
-{id:"waking",name:"أذكار الاستيقاظ",icon:"☀️",desc:"عند الاستيقاظ"},
-{id:"sleep",name:"أذكار النوم",icon:"🌌",desc:"قبل النوم"},
-{id:"prayer",name:"بعد الصلاة",icon:"🤲",desc:"الأذكار بعد الفريضة"},
-{id:"wudu",name:"أذكار الوضوء",icon:"💧",desc:"عند الوضوء وبعده"},
-{id:"mosque",name:"أذكار المسجد",icon:"🕌",desc:"دخول المسجد والخروج منه"},
-{id:"home",name:"أذكار المنزل",icon:"🏠",desc:"دخول المنزل والخروج"},
-{id:"food",name:"أذكار الطعام",icon:"🍽️",desc:"قبل الطعام وبعده"},
-{id:"travel",name:"أذكار السفر",icon:"✈️",desc:"دعاء السفر"},
-{id:"duas",name:"أدعية قرآنية ونبوية",icon:"📖",desc:"أدعية من القرآن والسنة"}
+{id:"morning",name:"أذكار الصباح",icon:"sunrise",desc:"أذكار بداية اليوم"},
+{id:"evening",name:"أذكار المساء",icon:"moon",desc:"أذكار المساء"},
+{id:"waking",name:"أذكار الاستيقاظ",icon:"sun",desc:"عند الاستيقاظ"},
+{id:"sleep",name:"أذكار النوم",icon:"moon-star",desc:"قبل النوم"},
+{id:"prayer",name:"بعد الصلاة",icon:"hands",desc:"الأذكار بعد الفريضة"},
+{id:"wudu",name:"أذكار الوضوء",icon:"droplet",desc:"عند الوضوء وبعده"},
+{id:"mosque",name:"أذكار المسجد",icon:"landmark",desc:"دخول المسجد والخروج منه"},
+{id:"home",name:"أذكار المنزل",icon:"home",desc:"دخول المنزل والخروج"},
+{id:"food",name:"أذكار الطعام",icon:"utensils",desc:"قبل الطعام وبعده"},
+{id:"travel",name:"أذكار السفر",icon:"plane",desc:"دعاء السفر"},
+{id:"duas",name:"أدعية قرآنية ونبوية",icon:"book-open",desc:"أدعية من القرآن والسنة"}
 ];
 
 const data=[
@@ -249,12 +355,9 @@ let counts=JSON.parse(localStorage.getItem("z_counts")||"{}");
 let fav=JSON.parse(localStorage.getItem("z_fav")||"[]");
 let tasbih=Number(localStorage.getItem("z_tasbih")||0);
 let palette=[
-{bg:"#f5f5f3",surface:"#ffffff",ink:"#171717",accent:"#252525",soft:"#e9e9e7"},
-{bg:"#f3f6fb",surface:"#ffffff",ink:"#17243a",accent:"#4269a8",soft:"#e4ebf7"},
-{bg:"#f1f6f2",surface:"#ffffff",ink:"#193426",accent:"#39785a",soft:"#e2eee5"},
-{bg:"#f6f2f9",surface:"#ffffff",ink:"#32233e",accent:"#8059a2",soft:"#eee5f4"},
-{bg:"#f8f2f3",surface:"#ffffff",ink:"#3b2028",accent:"#8c4659",soft:"#f0e3e7"},
-{bg:"#f7f5ef",surface:"#ffffff",ink:"#302a20",accent:"#a58a52",soft:"#eee9dc"}
+{bg:"#F5F0E4",surface:"#FFFCF5",ink:"#173C2D",accent:"#B08A43",soft:"#E6EDDF"},
+{bg:"#F5F0E4",surface:"#FFFCF5",ink:"#173C2D",accent:"#9C7838",soft:"#E6EDDF"},
+{bg:"#F5F0E4",surface:"#FFFCF5",ink:"#173C2D",accent:"#C09A55",soft:"#E6EDDF"}
 ];
 function applyTheme(i){
 let p=palette[i]||palette[0];
@@ -265,19 +368,36 @@ applyTheme(Number(localStorage.getItem("z_theme")||0));
 
 function buildCategories(){
 document.getElementById("categories").innerHTML=categories.map(x=>
-`<div class="category" onclick="openPage('${x.id}')"><span class="symbol">${x.icon}</span><b>${x.name}</b><small>${x.desc}</small></div>`
+`<div class="category" onclick="openPage('${x.id}')"><span class="symbol">${svgIcon(x.icon)}</span><b>${x.name}</b><small>${x.desc}</small></div>`
 ).join("");
 }
 buildCategories();
 
+
+function openMenu(){
+document.getElementById("sideDrawer").classList.add("open");
+document.getElementById("drawerOverlay").classList.add("open");
+document.getElementById("sideDrawer").setAttribute("aria-hidden","false");
+}
+function closeMenu(){
+document.getElementById("sideDrawer").classList.remove("open");
+document.getElementById("drawerOverlay").classList.remove("open");
+document.getElementById("sideDrawer").setAttribute("aria-hidden","true");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu();});
+
 function hideAll(){
-["home","reader","tasbih","settings","favorites"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+["home","reader","tasbih","settings","favorites","quranPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 function renderPage(p){
 page=p;hideAll();
 if(p==="home")document.getElementById("home").classList.remove("hidden");
 else if(p==="tasbih")document.getElementById("tasbih").classList.remove("hidden");
 else if(p==="settings")document.getElementById("settings").classList.remove("hidden");
+else if(p==="quran"){
+document.getElementById("quranPage").classList.remove("hidden");
+loadQuran();
+}
 else if(p==="favorites"){
 document.getElementById("favorites").classList.remove("hidden");
 renderFavorites();
@@ -292,6 +412,7 @@ render();
 window.scrollTo(0,0);
 }
 function openPage(p){
+closeMenu();
 if(p===page)return;
 history.pushState({zad:true,page:p},"","#"+p);
 renderPage(p);
@@ -355,6 +476,111 @@ document.getElementById("total").textContent="عدد التسبيحات: 0";
 }
 document.getElementById("number").textContent=tasbih;
 document.getElementById("total").textContent="عدد التسبيحات: "+tasbih;
+
+let quranData = null;
+
+async function loadQuran(){
+trackQuranReading();
+const list = document.getElementById("quranSuraList");
+if(!quranData){
+list.innerHTML = '<p>جاري تحميل المصحف...</p>';
+try{
+quranData = await new Promise((resolve,reject)=>{
+const xhr = new XMLHttpRequest();
+xhr.open("GET","quran/quran.json",true);
+xhr.onload = ()=>{
+try{
+if(xhr.status===0 || (xhr.status>=200 && xhr.status<300))
+resolve(JSON.parse(xhr.responseText));
+else reject(new Error("تعذر تحميل البيانات"));
+}catch(e){reject(e);}
+};
+xhr.onerror = ()=>reject(new Error("تعذر قراءة ملف المصحف"));
+xhr.send();
+});
+}catch(error){
+list.innerHTML = '<p>تعذر تحميل المصحف. تحقق من وجود ملف البيانات.</p>';
+return;
+}
+}
+filterSuras();
+const saved = JSON.parse(localStorage.getItem("z_quran_last") || "null");
+if(saved && !document.getElementById("quranTitle").dataset.opened){
+openSura(saved.sura, saved.ayah);
+}
+}
+
+function filterSuras(){
+if(!quranData) return;
+const q = document.getElementById("quranSearch").value.trim();
+const list = quranData.suras.filter(s => s.name.includes(q) || String(s.number) === q);
+document.getElementById("quranSuraList").innerHTML = list.map(s =>
+`<button class="sura-button" onclick="openSura(${s.number},1)">
+${s.number}. ${s.name}
+<span style="float:left;font-size:12px;color:#888">${s.ayahCount} آية</span>
+</button>`
+).join("") || '<p class="empty">لا توجد سورة بهذا الاسم.</p>';
+}
+
+function openSura(number, startAyah=1){
+if(!quranData) return;
+const sura = quranData.suras.find(s => s.number === number);
+if(!sura) return;
+document.getElementById("quranTitle").textContent =
+sura.name + " • " + sura.ayahCount + " آية";
+document.getElementById("quranTitle").dataset.opened = "1";
+const verses = quranData.ayahs.filter(a => a.sura === number);
+document.getElementById("quranReading").innerHTML = verses.map(a =>
+`<div class="quran-ayah" id="qayah-${a.sura}-${a.ayah}">
+${a.text} <span class="quran-number">${a.ayah}</span>
+</div>`
+).join("");
+localStorage.setItem("z_quran_last", JSON.stringify({
+sura:number, ayah:startAyah
+}));
+if(startAyah > 1){
+setTimeout(() => {
+document.getElementById("qayah-"+number+"-"+startAyah)?.scrollIntoView();
+}, 100);
+}
+}
+
+
+function showJuzs(){
+if(!quranData) return;
+document.getElementById("quranSearch").value="";
+document.getElementById("quranSuraList").innerHTML =
+quranData.juzs.map(j=>
+`<button class="sura-button" onclick="openSura(${j.sura},${j.ayah})">
+الجزء ${j.number}
+<span style="float:left;font-size:12px;color:#888">سورة ${quranData.suras[j.sura-1].name} • آية ${j.ayah}</span>
+</button>`
+).join("");
+}
+
+let quranScrollReady = false;
+function trackQuranReading(){
+if(quranScrollReady) return;
+quranScrollReady = true;
+window.addEventListener("scroll",()=>{
+if(page!=="quran" || !quranData) return;
+const visible = [...document.querySelectorAll(".quran-ayah")];
+let last = null;
+for(const el of visible){
+if(el.getBoundingClientRect().top < window.innerHeight * 0.65)
+last = el;
+else break;
+}
+if(last){
+const match = last.id.match(/qayah-(\d+)-(\d+)/);
+if(match){
+localStorage.setItem("z_quran_last",JSON.stringify({
+sura:Number(match[1]),ayah:Number(match[2])
+}));
+}
+}
+},{passive:true});
+}
 </script>
 </body>
 </html>

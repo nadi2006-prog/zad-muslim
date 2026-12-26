@@ -18,6 +18,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(true);
+        settings.setAllowFileAccessFromFileURLs(true);
 
         webView.setWebViewClient(new WebViewClient());
         setContentView(webView);
