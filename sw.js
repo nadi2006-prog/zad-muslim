@@ -1,0 +1,29 @@
+const CACHE_NAME = "zad-muslim-v1";
+const FILES = [
+  "/zad-muslim/",
+  "/zad-muslim/index.html",
+  "/zad-muslim/manifest.json",
+  "/zad-muslim/icon-192.png",
+  "/zad-muslim/icon-512.png"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener("fetch", event => {
+  if (event.request.method === "GET") {
+    event.respondWith(
+      caches.match(event.request).then(cached =>
+        cached || fetch(event.request)
+      )
+    );
+  }
+});
