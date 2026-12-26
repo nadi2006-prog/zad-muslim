@@ -134,7 +134,16 @@ header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 /* الرجوع أصبح في الهيدر */
 .back{display:none!important}
 
-</style>
+
+.tasbih-picker{position:relative;margin:8px 0 20px;text-align:right}
+.tasbih-current{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);color:var(--ink);border:1px solid #B08A4377;border-radius:15px;padding:16px;font-size:17px}
+.tasbih-current svg{flex-shrink:0;color:var(--accent);transition:transform .2s}
+.tasbih-current.open svg{transform:rotate(180deg)}
+.tasbih-options{display:grid;gap:5px;margin-top:8px;padding:7px;background:var(--surface);border:1px solid #B08A4355;border-radius:15px;box-shadow:0 8px 22px #173C2D12}
+.tasbih-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:right;background:transparent;color:var(--ink);border-radius:10px;padding:13px;font-size:15px}
+.tasbih-option.selected{background:var(--soft);color:var(--ink);border:1px solid #B08A4366}
+.tasbih-option .check{color:var(--accent);font-weight:bold}
+\n</style>
 </head>
 <body>
 <header>
@@ -218,16 +227,13 @@ header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 <button type="button" class="light back" onclick="goBack()">← رجوع</button>
 <h2 class="section-title">السبحة الإلكترونية</h2>
 <div class="card">
-<select id="word" onchange="resetTasbih()">
-<option>سُبْحَانَ اللَّهِ</option>
-<option>الْحَمْدُ لِلَّهِ</option>
-<option>اللَّهُ أَكْبَرُ</option>
-<option>أَسْتَغْفِرُ اللَّهَ</option>
-<option>لَا إِلَهَ إِلَّا اللَّهُ</option>
-<option>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
-<option>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
-<option>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
-</select>
+<div class="tasbih-picker">
+<button type="button" id="wordButton" class="tasbih-current" onclick="toggleTasbihOptions()">
+<span id="wordLabel">سُبْحَانَ اللَّهِ</span>
+<svg id="wordArrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div id="wordOptions" class="tasbih-options hidden"></div>
+</div>
 <div class="big-number" id="number">0</div>
 <button type="button" class="circle" onclick="addTasbih()">تسبيح</button>
 <p id="total">عدد التسبيحات: 0</p>
@@ -515,6 +521,43 @@ function renderFavorites(){
 let list=fav.filter(i=>data[i]).map(i=>cardHTML(data[i],i)).join("");
 document.getElementById("favoriteItems").innerHTML=list||'<div class="empty">لم تضف أذكاراً للمفضلة بعد.</div>';
 }
+
+const tasbihWords = [
+"سُبْحَانَ اللَّهِ",
+"الْحَمْدُ لِلَّهِ",
+"اللَّهُ أَكْبَرُ",
+"أَسْتَغْفِرُ اللَّهَ",
+"لَا إِلَهَ إِلَّا اللَّهُ",
+"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"
+];
+let selectedTasbih = 0;
+
+function buildTasbihOptions(){
+ const box=document.getElementById("wordOptions");
+ if(!box)return;
+ box.innerHTML=tasbihWords.map((word,i)=>`
+ <button type="button" class="tasbih-option ${i===selectedTasbih?"selected":""}" onclick="chooseTasbih(${i})">
+ <span>${word}</span><span class="check">${i===selectedTasbih?"✓":""}</span>
+ </button>`).join("");
+}
+function toggleTasbihOptions(){
+ const box=document.getElementById("wordOptions");
+ const button=document.getElementById("wordButton");
+ box.classList.toggle("hidden");
+ button.classList.toggle("open",!box.classList.contains("hidden"));
+}
+function chooseTasbih(i){
+ selectedTasbih=i;
+ document.getElementById("wordLabel").textContent=tasbihWords[i];
+ document.getElementById("wordOptions").classList.add("hidden");
+ document.getElementById("wordButton").classList.remove("open");
+ buildTasbihOptions();
+ resetTasbih();
+}
+buildTasbihOptions();
+
 function addTasbih(){
 tasbih++;
 localStorage.setItem("z_tasbih",tasbih);
