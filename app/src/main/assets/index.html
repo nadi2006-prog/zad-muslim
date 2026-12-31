@@ -32,6 +32,45 @@ main{max-width:650px;margin:auto;padding:10px 16px}
 .category .symbol{width:30px;height:30px;color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .category b{font-size:14px;color:var(--ink)}
 .category small{display:block;color:#887F6E;margin-top:7px;font-size:11px}
+
+.category.image-card{
+position:relative;overflow:hidden;padding:0;min-height:148px;
+display:flex;align-items:flex-end;background:#173C2D;
+border:1px solid #B08A4377;border-radius:18px;isolation:isolate
+}
+.category.image-card>img{
+position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+z-index:-2;transition:transform .35s
+}
+.category.image-card::after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(0deg,rgba(10,30,21,.94),rgba(10,30,21,.05) 90%);
+z-index:-1
+}
+.category.image-card:active>img{transform:scale(1.05)}
+.category-content{padding:14px 13px;width:100%;position:relative}
+.category.image-card b{display:block;color:#FFFCF5;font-size:14px}
+.category.image-card small{color:#E6EDDF;font-size:11px;margin-top:6px}
+.quran-banner{
+position:relative;display:flex;align-items:flex-end;overflow:hidden;
+height:190px;border-radius:22px;margin:0 0 25px;
+border:1px solid #B08A4380;cursor:pointer;background:#173C2D;
+box-shadow:0 10px 25px #173C2D20;isolation:isolate
+}
+.quran-banner img{
+position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2
+}
+.quran-banner::after{
+content:"";position:absolute;inset:0;
+background:linear-gradient(0deg,rgba(9, thirty, 20,.94),rgba(9,30,20,.05));
+background:linear-gradient(0deg,rgba(9,30,20,.94),rgba(9,30,20,.05));
+z-index:-1
+}
+.quran-banner-content{padding:20px;color:#FFFCF5}
+.quran-banner-content small{color:#E3C987;font-size:12px}
+.quran-banner-content h2{font-size:23px;margin:9px 0 5px}
+.quran-banner-content p{font-size:12px;color:#F2EBDD;margin:0}
+
 .card{background:var(--surface);border:1px solid #B08A4338;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 16px #173C2D08}
 .arabic{font-size:21px;line-height:2.15;text-align:center;margin:17px 0;color:var(--ink)}
 .source{font-size:11px;color:#887F6E;line-height:1.8}
@@ -122,12 +161,11 @@ header{position:sticky;top:0}
 
 /* تحسين الضغط ومنع الوميض الأزرق */
 *{-webkit-tap-highlight-color:transparent}
-html,body{overscroll-behavior-y:contain}
+
 button,.category,.drawer-link{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button:focus{outline:none}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button:active,.category:active{transform:scale(.975);filter:brightness(.96)}
-header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 .header-title{flex:1;min-width:0}
 .header-back{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;padding:9px;border-radius:14px;background:var(--soft);color:var(--ink);border:1px solid #B08A4355}
 .header-back.hidden{display:none!important}
@@ -155,6 +193,16 @@ header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 .adhan-actions button{flex:1;min-width:100px}
 .reminder-note{font-size:12px;line-height:1.8;opacity:.75;margin-top:12px}
 
+
+.drawer-link .symbol{
+width:38px;height:38px;flex:0 0 38px;
+border-radius:11px;overflow:hidden;
+}
+.drawer-link .symbol img{
+width:100%;height:100%;object-fit:cover;
+display:block;border-radius:11px;
+}
+
 </style>
 </head>
 <body>
@@ -178,24 +226,40 @@ header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 <h2>اجعل يومك عامراً بذكر الله</h2>
 <p>أذكارك وأدعيتك وتسبيحاتك في مكان واحد، لتكون أقرب إلى الطمأنينة في كل وقت.</p>
 </div>
+
+<div class="quran-banner" onclick="openPage('quran')">
+<img src="images/quran.jpg" alt="المصحف الشريف">
+<div class="quran-banner-content">
+<small>القرآن الكريم</small>
+<h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
+<p>المصحف الشريف • 114 سورة • 30 جزءاً</p>
+</div>
+</div>
 <h2 class="section-title">مكتبة الأذكار</h2>
 <div class="grid" id="categories"></div>
-<h2 class="section-title">القرآن الكريم</h2>
-<div class="grid">
-<div class="category" onclick="openPage('quran')">
-<span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5ZM4 4.5v17"/></svg></span>
-<b>المصحف الشريف</b>
-<small>114 سورة • 30 جزءاً</small>
-</div>
-</div>
+
 <h2 class="section-title">أدواتك اليومية</h2>
 <div class="grid">
-<div class="category" onclick="openPage('tasbih')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
-<div class="category" onclick="openPage('reminders')">
-<span class="symbol">♧</span><b>التنبيهات والأذان</b><small>مواقيت الصلاة والتذكيرات</small></div>
-<div class="category" onclick="openPage('favorites')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg></span><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
-<div class="category" onclick="openPage('all')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 2v3m8-3v3M8 9h8m-8 4h8m-8 4h5"/></svg></span><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
-<div class="category" onclick="showSettings()"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1Z"/></svg></span><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
+<div class="category image-card" onclick="openPage('tasbih')">
+<img src="images/tasbih.jpg" alt="">
+<div class="category-content"><b>السبحة الإلكترونية</b><small>عداد تسبيح متكامل</small></div>
+</div>
+<div class="category image-card" onclick="openPage('reminders')">
+<img src="images/mosque.jpg" alt="">
+<div class="category-content"><b>التنبيهات والأذان</b><small>مواقيت الصلاة والتذكيرات</small></div>
+</div>
+<div class="category image-card" onclick="openPage('favorites')">
+<img src="images/moon.jpg" alt="">
+<div class="category-content"><b>الأذكار المفضلة</b><small>أذكاري المحفوظة</small></div>
+</div>
+<div class="category image-card" onclick="openPage('all')">
+<img src="images/quran.jpg" alt="">
+<div class="category-content"><b>جميع الأذكار</b><small>تصفح المكتبة كاملة</small></div>
+</div>
+<div class="category image-card" onclick="showSettings()">
+<img src="images/morning.jpg" alt="">
+<div class="category-content"><b>تخصيص التطبيق</b><small>اختر اللون الذي تحبه</small></div>
+</div>
 </div>
 </section>
 
@@ -334,17 +398,17 @@ header{position:sticky;top:0;z-index:50;min-height:76px;gap:10px}
 <div id="drawerOverlay" class="drawer-overlay" onclick="closeMenu()"></div>
 <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
 <div class="drawer-head"><strong>زاد المسلم</strong><small>رفيقك في الذكر والطمأنينة</small><small>NADI ♛</small></div>
-<button type="button" class="drawer-link" onclick="openPage('home')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></span>الرئيسية</button>
-<button type="button" class="drawer-link" onclick="openPage('all')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 2v3m8-3v3M8 9h8m-8 4h8m-8 4h5"/></svg></span>مكتبة الأذكار</button>
-<button type="button" class="drawer-link" onclick="openPage('morning')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14a7 7 0 0 1 14 0M12 2v3M5 7l2 2m12-2-2 2"/></svg></span>أذكار الصباح</button>
-<button type="button" class="drawer-link" onclick="openPage('evening')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 0 1 10 4 8 8 0 1 0 20 14Z"/></svg></span>أذكار المساء</button>
-<button type="button" class="drawer-link" onclick="openPage('quran')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5ZM4 4.5v17"/></svg></span>المصحف الشريف</button>
-<button type="button" class="drawer-link" onclick="openPage('tasbih')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>السبحة الإلكترونية</button>
-<button type="button" class="drawer-link" onclick="openPage('favorites')"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.8c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z"/></svg></span>الأذكار المفضلة</button>
+<button type="button" class="drawer-link" onclick="openPage('home')"><span class="symbol"><img src="images/mosque.jpg" alt=""></span>الرئيسية</button>
+<button type="button" class="drawer-link" onclick="openPage('all')"><span class="symbol"><img src="images/morning.jpg" alt=""></span>مكتبة الأذكار</button>
+<button type="button" class="drawer-link" onclick="openPage('morning')"><span class="symbol"><img src="images/morning.jpg" alt=""></span>أذكار الصباح</button>
+<button type="button" class="drawer-link" onclick="openPage('evening')"><span class="symbol"><img src="images/moon.jpg" alt=""></span>أذكار المساء</button>
+<button type="button" class="drawer-link" onclick="openPage('quran')"><span class="symbol"><img src="images/quran.jpg" alt=""></span>المصحف الشريف</button>
+<button type="button" class="drawer-link" onclick="openPage('tasbih')"><span class="symbol"><img src="images/tasbih.jpg" alt=""></span>السبحة الإلكترونية</button>
+<button type="button" class="drawer-link" onclick="openPage('favorites')"><span class="symbol"><img src="images/quran.jpg" alt=""></span>الأذكار المفضلة</button>
 
-<button type="button" class="drawer-link" onclick="openPage('reminders')">التنبيهات والأذان</button>
+<button type="button" class="drawer-link" onclick="openPage('reminders')"><span class="symbol"><img src="images/moon.jpg" alt=""></span>التنبيهات والأذان</button>
 <div class="drawer-divider"></div>
-<button type="button" class="drawer-link" onclick="showSettings()"><span class="symbol"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19 15 2 1-2 4-2-1-2 1v2h-5v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V6h5v2l2 1 2-1 2 4-2 1Z"/></svg></span>الإعدادات</button>
+<button type="button" class="drawer-link" onclick="showSettings()"><span class="symbol"><img src="images/mosque.jpg" alt=""></span>الإعدادات</button>
 </aside>
 <footer>زاد المسلم • تصميم وتطوير NADI ♛</footer>
 
@@ -373,17 +437,17 @@ return '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="curr
 }
 
 const categories=[
-{id:"morning",name:"أذكار الصباح",icon:"sunrise",desc:"أذكار بداية اليوم"},
-{id:"evening",name:"أذكار المساء",icon:"moon",desc:"أذكار المساء"},
-{id:"waking",name:"أذكار الاستيقاظ",icon:"sun",desc:"عند الاستيقاظ"},
-{id:"sleep",name:"أذكار النوم",icon:"moon-star",desc:"قبل النوم"},
-{id:"prayer",name:"بعد الصلاة",icon:"hands",desc:"الأذكار بعد الفريضة"},
-{id:"wudu",name:"أذكار الوضوء",icon:"droplet",desc:"عند الوضوء وبعده"},
-{id:"mosque",name:"أذكار المسجد",icon:"landmark",desc:"دخول المسجد والخروج منه"},
-{id:"homeDhikr",name:"أذكار المنزل",icon:"home",desc:"دخول المنزل والخروج"},
-{id:"food",name:"أذكار الطعام",icon:"utensils",desc:"قبل الطعام وبعده"},
-{id:"travel",name:"أذكار السفر",icon:"plane",desc:"دعاء السفر"},
-{id:"duas",name:"أدعية قرآنية ونبوية",icon:"book-open",desc:"أدعية من القرآن والسنة"}
+{id:"morning",name:"أذكار الصباح",icon:"sunrise",img:"morning.jpg",desc:"أذكار بداية اليوم"},
+{id:"evening",name:"أذكار المساء",icon:"moon",img:"moon.jpg",desc:"أذكار المساء"},
+{id:"waking",name:"أذكار الاستيقاظ",icon:"sun",img:"morning.jpg",desc:"عند الاستيقاظ"},
+{id:"sleep",name:"أذكار النوم",icon:"moon-star",img:"moon.jpg",desc:"قبل النوم"},
+{id:"prayer",name:"بعد الصلاة",icon:"hands",img:"mosque.jpg",desc:"الأذكار بعد الفريضة"},
+{id:"wudu",name:"أذكار الوضوء",icon:"droplet",img:"morning.jpg",desc:"عند الوضوء وبعده"},
+{id:"mosque",name:"أذكار المسجد",icon:"landmark",img:"mosque.jpg",desc:"دخول المسجد والخروج منه"},
+{id:"homeDhikr",name:"أذكار المنزل",icon:"home",img:"mosque.jpg",desc:"دخول المنزل والخروج"},
+{id:"food",name:"أذكار الطعام",icon:"utensils",img:"morning.jpg",desc:"قبل الطعام وبعده"},
+{id:"travel",name:"أذكار السفر",icon:"plane",img:"mosque.jpg",desc:"دعاء السفر"},
+{id:"duas",name:"أدعية قرآنية ونبوية",icon:"book-open",img:"quran.jpg",desc:"أدعية من القرآن والسنة"}
 ];
 
 const data=[
@@ -494,7 +558,7 @@ applyTheme(Number(localStorage.getItem("z_theme")||0));
 
 function buildCategories(){
 document.getElementById("categories").innerHTML=categories.map(x=>
-`<div class="category" onclick="openPage('${x.id}')"><span class="symbol">${svgIcon(x.icon)}</span><b>${x.name}</b><small>${x.desc}</small></div>`
+`<div class="category image-card" onclick="openPage('${x.id}')"><img src="images/${x.img}" alt=""><div class="category-content"><b>${x.name}</b><small>${x.desc}</small></div></div>`
 ).join("");
 }
 buildCategories();
@@ -778,7 +842,6 @@ function changeQuranPage(step){
  const next=currentQuranPage+step;
  if(next>=1&&next<=604)openQuranAtPage(next);
 }
-
 
 const reminderDefaults={
 prayerEnabled:false,
